@@ -1,0 +1,83 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bilet Al - Tiyatro</title>
+    <link rel="stylesheet" href="{% static 'tiyatro/style.css' %}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">🎭 Tiyatro</div>
+        <div class="menu">
+            <a href="/">Ana Sayfa</a>
+            <a href="/#oyunlar">Oyunlar</a>
+            <a href="/#gosterimler">Gösterimler</a>
+        </div>
+    </nav>
+
+    <div class="container detay-alani">
+        <h2>🎟️ Biletini Oluştur</h2>
+
+        <div class="oyun-kart detay-kart">
+            <form method="POST">
+                {% csrf_token %}
+                {% if basari %}
+    <p style="color: green; font-weight: bold;">
+        Bilet başarıyla oluşturuldu!
+    </p>
+{% endif %}
+
+{% if hata %}
+    <p style="color: red; font-weight: bold;">
+        {{ hata }}
+    </p>
+{% endif %}
+
+                <p><strong>Gösterim Seç:</strong></p>
+                <select name="gosterim" required>
+                    <option value="">Bir gösterim seçiniz</option>
+                    {% for gosterim in gosterimler %}
+                        <option value="{{ gosterim.gosterimid }}">
+                            {{ gosterim.oyunid.oyunadi }} -
+                            {{ gosterim.tarih|date:"d.m.Y" }} -
+                            {{ gosterim.saat|time:"H:i" }} -
+                            {{ gosterim.biletfiyati }} TL
+                        </option>
+                    {% endfor %}
+                </select>
+
+                <p><strong>Ad:</strong></p>
+                <input type="text" name="ad" maxlength="50" required>
+
+                <p><strong>Soyad:</strong></p>
+                <input type="text" name="soyad" maxlength="50" required>
+
+                <p><strong>Telefon:</strong></p>
+                <input type="tel" name="telefon" maxlength="20" required>
+
+                <p><strong>E-posta:</strong></p>
+                <input type="email" name="eposta" maxlength="100" required>
+
+                <p><strong>Koltuk No:</strong></p>
+                <input type="text" name="koltukno" maxlength="10"
+                       placeholder="Örn. A12" required>
+
+                <button type="submit" class="hero-buton">
+                    Bilet Oluştur
+                </button>
+            </form>
+        </div>
+
+        <a href="/" class="hero-buton">← Ana Sayfaya Dön</a>
+    </div>
+
+    <footer>
+        <p>© 2026 Tiyatro Etkinlik Yönetim Sistemi</p>
+    </footer>
+
+</body>
+</html>

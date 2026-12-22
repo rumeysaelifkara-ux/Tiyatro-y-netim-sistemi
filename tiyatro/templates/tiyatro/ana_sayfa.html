@@ -1,0 +1,102 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tiyatro Etkinlik Yönetim Sistemi</title>
+    <link rel="stylesheet" href="{% static 'tiyatro/style.css' %}">
+</head>
+<body>
+
+    <!-- Üst Menü -->
+    <nav class="navbar">
+        <div class="logo">🎭 Tiyatro</div>
+        <div class="menu">
+            <a href="/">Ana Sayfa</a>
+            <a href="#oyunlar">Oyunlar</a>
+            <a href="#gosterimler">Gösterimler</a>
+            <a href="#hakkimizda">Hakkımızda</a>
+            <a href="#iletisim">İletişim</a>
+            <a href="{% url 'bilet_al' %}">Bilet Al</a>
+        </div>
+    </nav>
+
+    <!-- Ana Görsel -->
+    <header class="hero">
+        <div class="hero-icerik">
+            <h1>Tiyatronun Büyülü Dünyasına Hoş Geldiniz!</h1>
+            <p>Sanatın, duygunun ve hikâyelerin sahnesi...</p>
+            <a href="#oyunlar" class="hero-buton">Oyunları Keşfet</a>
+            <a href="{% url 'bilet_al' %}" class="hero-buton">Hemen Bilet Al</a>
+        </div>
+    </header>
+
+    <!-- Oyunlar -->
+    <div class="container" id="oyunlar">
+        <h2>Gösterimdeki Oyunlar</h2>
+
+        <div class="oyunlar">
+            {% for oyun in oyunlar %}
+                <div class="oyun-kart">
+                    <h3>{{ oyun.oyunadi }}</h3>
+                    <p><strong>Yazar:</strong> {{ oyun.yazar }}</p>
+                    <p><strong>Tür:</strong> {{ oyun.tur }}</p>
+                    <p><strong>Süre:</strong> {{ oyun.suredakika }} dakika</p>
+
+                    <a href="{% url 'oyun_detay' oyun.pk %}" class="hero-buton">
+                        Detayları Gör
+                    </a>
+                </div>
+            {% empty %}
+                <p>Henüz kayıtlı tiyatro oyunu bulunmuyor.</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Gösterimler -->
+    <section class="container" id="gosterimler">
+        <h2>Yaklaşan Gösterimler</h2>
+
+        <div class="oyunlar">
+            {% for gosterim in gosterimler %}
+                <div class="oyun-kart">
+                    <h3>{{ gosterim.oyunid.oyunadi }}</h3>
+                    <p><strong>Salon:</strong> {{ gosterim.salonid.salonadi }}</p>
+                    <p><strong>Şehir:</strong> {{ gosterim.salonid.sehir }}</p>
+                    <p><strong>Adres:</strong> {{ gosterim.salonid.adres }}</p>
+                    <p><strong>Tarih:</strong> {{ gosterim.tarih|date:"d.m.Y" }}</p>
+                    <p><strong>Saat:</strong> {{ gosterim.saat|time:"H:i" }}</p>
+                    <p><strong>Bilet Fiyatı:</strong> {{ gosterim.biletfiyati }} TL</p>
+
+                    <a href="{% url 'bilet_al' %}" class="hero-buton">
+                        Bu Gösterime Bilet Al
+                    </a>
+                </div>
+            {% empty %}
+                <p>Henüz kayıtlı gösterim bulunmuyor.</p>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- Hakkımızda -->
+    <section class="container" id="hakkimizda">
+        <h2>Hakkımızda</h2>
+        <p>Tiyatro Etkinlik Yönetim Sistemi, tiyatro oyunlarını ve gösterimlerini kolayca takip edebilmeniz için geliştirilmiştir.</p>
+    </section>
+
+    <!-- İletişim -->
+    <section class="container" id="iletisim">
+        <h2>İletişim</h2>
+        <p>Tiyatro etkinlikleri hakkında bilgi almak için bizimle iletişime geçebilirsiniz.</p>
+        <p>E-posta: info@tiyatro.com</p>
+    </section>
+
+    <!-- Alt Bilgi -->
+    <footer>
+        <p>© 2026 Tiyatro Etkinlik Yönetim Sistemi</p>
+    </footer>
+
+</body>
+</html>

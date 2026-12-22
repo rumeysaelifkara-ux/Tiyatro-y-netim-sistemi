@@ -1,0 +1,97 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bilet Ödeme - Tiyatro</title>
+    <link rel="stylesheet" href="{% static 'tiyatro/style.css' %}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">🎭 Tiyatro</div>
+        <div class="menu">
+            <a href="/">Ana Sayfa</a>
+            <a href="/bilet-al/">Bilet Al</a>
+        </div>
+    </nav>
+
+    <div class="container detay-alani">
+
+        <h2>💳 Bilet Ödeme İşlemi</h2>
+
+        <div class="oyun-kart detay-kart">
+
+            {% if basari %}
+                <div class="odeme-mesaj basarili-mesaj">
+                    <strong>✓ Ödeme başarıyla kaydedildi!</strong>
+                    <p>Ödeme işleminiz tamamlandı. Teşekkür ederiz.</p>
+                </div>
+            {% endif %}
+
+            {% if hata %}
+                <div class="odeme-mesaj hata-mesaji">
+                    <strong>⚠ İşlem gerçekleştirilemedi.</strong>
+                    <p>{{ hata }}</p>
+                </div>
+            {% endif %}
+
+            {% if biletler %}
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    <p><strong>🎟️ Bilet Seçiniz</strong></p>
+
+                    <select name="bilet" required>
+                        <option value="">Biletinizi seçiniz</option>
+
+                        {% for bilet in biletler %}
+                            <option value="{{ bilet.biletid }}">
+                                {{ bilet.gosterimid.oyunid.oyunadi }}
+                                - Koltuk: {{ bilet.koltukno }}
+                                - {{ bilet.bilettutari }} TL
+                            </option>
+                        {% endfor %}
+                    </select>
+
+                    <p><strong>💰 Ödeme Yöntemi</strong></p>
+
+                    <select name="odemeyontemi" required>
+                        <option value="">Ödeme yöntemi seçiniz</option>
+                        <option value="Nakit">Nakit</option>
+                        <option value="Kart">Kart</option>
+                        <option value="Havale">Havale</option>
+                    </select>
+
+                    <button type="submit" class="hero-buton">
+                        Ödemeyi Kaydet
+                    </button>
+                </form>
+
+            {% else %}
+
+                <div class="odeme-bos">
+                    <h3>🎉 Bekleyen ödemeniz bulunmuyor.</h3>
+                    <p>Ödeme yapılabilecek bilet bulunamadı.</p>
+                    <a href="/bilet-al/" class="hero-buton">
+                        Yeni Bilet Oluştur
+                    </a>
+                </div>
+
+            {% endif %}
+
+        </div>
+
+        <a href="/" class="hero-buton">← Ana Sayfaya Dön</a>
+
+    </div>
+
+    <footer>
+        <p>© 2026 Tiyatro Etkinlik Yönetim Sistemi</p>
+    </footer>
+
+</body>
+</html>

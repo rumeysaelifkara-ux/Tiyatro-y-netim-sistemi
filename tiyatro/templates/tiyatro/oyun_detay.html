@@ -1,0 +1,84 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ oyun.oyunadi }} - Tiyatro</title>
+    <link rel="stylesheet" href="{% static 'tiyatro/style.css' %}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">🎭 Tiyatro</div>
+        <div class="menu">
+            <a href="/">Ana Sayfa</a>
+            <a href="/#oyunlar">Oyunlar</a>
+            <a href="/#gosterimler">Gösterimler</a>
+            <a href="/#hakkimizda">Hakkımızda</a>
+            <a href="/#iletisim">İletişim</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-icerik">
+            <h1>{{ oyun.oyunadi }}</h1>
+            <p>Tiyatro sahnesinin özel hikâyelerinden biri...</p>
+        </div>
+    </header>
+
+    <div class="container detay-alani">
+
+        <h2>Oyun Hakkında</h2>
+
+        <div class="oyun-kart detay-kart">
+
+            {% if oyun.aciklama %}
+                <p class="oyun-aciklama">{{ oyun.aciklama }}</p>
+            {% else %}
+                <p class="oyun-aciklama">
+                    Bu oyun için henüz açıklama eklenmemiş.
+                </p>
+            {% endif %}
+
+            <p><strong>✍️ Yazar:</strong> {{ oyun.yazar }}</p>
+            <p><strong>🎭 Tür:</strong> {{ oyun.tur }}</p>
+            <p><strong>⏱️ Süre:</strong> {{ oyun.suredakika }} dakika</p>
+
+        </div>
+
+        <h2>Gösterim Bilgileri</h2>
+
+        <div class="oyunlar">
+
+            {% for gosterim in gosterimler %}
+
+                <div class="oyun-kart">
+
+                    <p><strong>Salon:</strong> {{ gosterim.salonid.salonadi }}</p>
+                    <p><strong>Şehir:</strong> {{ gosterim.salonid.sehir }}</p>
+                    <p><strong>Adres:</strong> {{ gosterim.salonid.adres }}</p>
+                    <p><strong>Tarih:</strong> {{ gosterim.tarih|date:"d.m.Y" }}</p>
+                    <p><strong>Saat:</strong> {{ gosterim.saat|time:"H:i" }}</p>
+                    <p><strong>Bilet Fiyatı:</strong> {{ gosterim.biletfiyati }} TL</p>
+
+                </div>
+
+            {% empty %}
+
+                <p>Bu oyun için henüz gösterim bilgisi bulunmuyor.</p>
+
+            {% endfor %}
+
+        </div>
+
+        <a href="/" class="hero-buton">← Ana Sayfaya Dön</a>
+
+    </div>
+
+    <footer>
+        <p>© 2026 Tiyatro Etkinlik Yönetim Sistemi</p>
+    </footer>
+
+</body>
+</html>
