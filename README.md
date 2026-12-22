@@ -20,6 +20,7 @@ Proje 8 tablodan oluşmaktadır:
 ## ER Diyagramı
 
 <img width="1952" height="1960" alt="image" src="https://github.com/user-attachments/assets/9829e755-fe21-4ea8-a495-ce37254fc4a0" />
+
 ### Ana Sayfa
 
 ![Ana Sayfa](https://github.com/user-attachments/assets/c9dc8ec6-9814-484b-9bf2-6525c6bdb626)
@@ -35,6 +36,10 @@ Proje 8 tablodan oluşmaktadır:
 ### Bilet Oluşturma Sayfası
 
 ![Bilet Oluşturma](https://github.com/user-attachments/assets/5a392217-63c8-4bf8-a35a-6cd8dc770efd)
+
+### Ödeme Sayfası
+
+![Ödeme Sayfası](https://github.com/user-attachments/assets/67d433a3-734f-4c91-95d7-85f3e8ba7835)
 
 
 
