@@ -19,6 +19,7 @@ Proje 8 tablodan oluşmaktadır:
 
 ## ER Diyagramı
 
-![Uploading ER_Diyagrami.png…]()
+<img width="1952" height="1960" alt="image" src="https://github.com/user-attachments/assets/9829e755-fe21-4ea8-a495-ce37254fc4a0" />
+
 
 
