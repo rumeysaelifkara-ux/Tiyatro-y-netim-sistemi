@@ -32,6 +32,10 @@ Proje 8 tablodan oluşmaktadır:
 
 ![Gösterim Bilgileri](https://github.com/user-attachments/assets/319b685d-99d8-4ec8-b3d7-6bb7cb94a2a8)
 
+### Bilet Oluşturma Sayfası
+
+![Bilet Oluşturma](https://github.com/user-attachments/assets/5a392217-63c8-4bf8-a35a-6cd8dc770efd)
+
 
 
 
