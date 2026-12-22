@@ -28,5 +28,10 @@ Proje 8 tablodan oluşmaktadır:
 
 ![Oyun Detay](https://github.com/user-attachments/assets/493b5e5a-8030-43cc-ba51-e81a58c81d3a)
 
+### Gösterim Bilgileri
+
+![Gösterim Bilgileri](https://github.com/user-attachments/assets/319b685d-99d8-4ec8-b3d7-6bb7cb94a2a8)
+
+
 
 
