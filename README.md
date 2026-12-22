@@ -17,10 +17,6 @@ Proje 8 tablodan oluşmaktadır:
 7. **biletler:** Seyircilere ait biletlerin gösterim ve fiyat bilgilerini tutar.
 8. **odemeler:** Bilet işlemlerine ilişkin ödeme tutarı, türü ve tarih bilgilerini saklar.
 
-<p align="center">
-  <img 
-    src="ER_Diyagrami.png"
-    alt="Tiyatro Etkinlik Yönetim Sistemi ER Diyagramı"
-    width="800"
-  />
-</p>
+## ER Diyagramı
+
+![Tiyatro Etkinlik Yönetim Sistemi ER Diyagramı](./ER_Diyagrami.png)
